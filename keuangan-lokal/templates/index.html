@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencatat Keuangan Pribadi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <img src="{{ url_for('static', filename='char-left.png') }}" class="char-img char-left hidden-char" alt="Character Left">
+    <img src="{{ url_for('static', filename='char-right.webp') }}" class="char-img char-right hidden-char" alt="Character Right">
+
+    <div class="container">
+        <header>
+            <h1>DompetKu</h1>
+            <p>Kelola arus kas dengan lebih cerdas</p>
+        </header>
+
+        <section class="dashboard">
+            <div class="card balance-card">
+                <div class="card-icon">
+                    <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5m-4 0h4M17 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+                </div>
+                <h3>Total Saldo</h3>
+                <h2>{{ balance | rupiah }}</h2>
+            </div>
+            
+            <div class="card stat-card">
+                <div class="card-icon income-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                </div>
+                <h3>Pemasukan</h3>
+                <h2 class="income-text">{{ income | rupiah }}</h2>
+            </div>
+            
+            <div class="card stat-card">
+                <div class="card-icon expense-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 17h8m0 0v-8m0 8l-8-8-4 4-6-6"></path></svg>
+                </div>
+                <h3>Pengeluaran</h3>
+                <h2 class="expense-text">{{ expense | rupiah }}</h2>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <section class="form-section">
+                <h2>Tambah Transaksi</h2>
+                <form action="{{ url_for('add') }}" method="POST">
+                    <div class="form-group">
+                        <label>Jenis Transaksi</label>
+                        <select name="type" required>
+                            <option value="pemasukan">Pemasukan</option>
+                            <option value="pengeluaran">Pengeluaran</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nominal (Tanpa Titik)</label>
+                        <input type="number" name="amount" required placeholder="Contoh: 50000">
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <input type="text" name="category" required placeholder="Contoh: Gaji, Makan, dll">
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi (Opsional)</label>
+                        <input type="text" name="description" placeholder="Catatan tambahan">
+                    </div>
+                    <button type="submit" class="btn-submit">Simpan Transaksi</button>
+                </form>
+            </section>
+
+            <section class="history-section">
+                <h2>Riwayat Terakhir</h2>
+                <div class="transaction-list">
+                    {% for t in transactions %}
+                    <div class="transaction-item {{ t.type }}">
+                        <div class="t-info">
+                            <span class="t-category">{{ t.category }}</span>
+                            <span class="t-desc">{{ t.description }}</span>
+                            <span class="t-date">{{ t.date }}</span>
+                        </div>
+                        <div class="t-action">
+                            <span class="t-amount">{{ t.amount | rupiah }}</span>
+                            <a href="{{ url_for('delete', id=t.id) }}" class="btn-delete" title="Hapus">✖</a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <svg width="48" height="48" fill="none" stroke="#475569" stroke-width="1" viewBox="0 0 24 24"><path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                        <p>Belum ada transaksi dicatat.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <button id="toggle-chars" class="btn-toggle-chars" title="Tampilkan/Sembunyikan Karakter">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+        </svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnToggle = document.getElementById('toggle-chars');
+            const chars = document.querySelectorAll('.char-img');
+            
+            // Cek pilihan memori sebelumnya, default true (muncul)
+            const savedState = localStorage.getItem('showCharacters');
+            let isVisible = savedState === null ? true : savedState === 'true';
+
+            // Animasi Intro saat web pertama kali direfresh/dibuka
+            if (isVisible) {
+                // Jeda 100ms agar browser sempat memproses posisi awal (hidden),
+                // lalu menghapus class hidden-char agar animasi memudar dan bergeser jalan.
+                setTimeout(() => {
+                    chars.forEach(img => {
+                        img.classList.remove('hidden-char');
+                    });
+                }, 100); 
+            }
+
+            // Logika ketika tombol mata ditekan (Toggle)
+            btnToggle.addEventListener('click', () => {
+                isVisible = !isVisible;
+                localStorage.setItem('showCharacters', isVisible);
+                
+                chars.forEach(img => {
+                    if (isVisible) {
+                        img.classList.remove('hidden-char');
+                    } else {
+                        img.classList.add('hidden-char');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

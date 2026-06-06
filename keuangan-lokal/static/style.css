@@ -1,0 +1,377 @@
+@font-face {
+    font-family: 'Nunito';
+    src: url('Nunito.ttf') format('truetype');
+    font-weight: 400;
+}
+@font-face {
+    font-family: 'Nunito';
+    src: url('Nunito.ttf') format('truetype');
+    font-weight: 700;
+}
+
+:root {
+    --bg-gradient: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+    --surface: rgba(30, 41, 59, 0.7);
+    --surface-solid: #1e293b;
+    --primary: #3b82f6;
+    --primary-gradient: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    --income: #10b981;
+    --expense: #ef4444;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.08);
+    --radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', system-ui, sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Dashboard Grid */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.card h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Highlighted Balance Card */
+.balance-card {
+    background: var(--primary-gradient);
+    border: none;
+    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
+    color: white;
+}
+
+.balance-card .card-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.balance-card h3 { color: rgba(255, 255, 255, 0.8); }
+
+/* Stat Cards */
+.stat-card h3 { color: var(--text-muted); }
+.income-icon { background: rgba(16, 185, 129, 0.1); color: var(--income); }
+.expense-icon { background: rgba(239, 68, 68, 0.1); color: var(--expense); }
+.income-text { color: var(--income); }
+.expense-text { color: var(--expense); }
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .main-content { grid-template-columns: 1fr; }
+}
+
+section.form-section, section.history-section {
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.5);
+    color: var(--text-main);
+    outline: none;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    background: var(--surface-solid);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+select option { background-color: var(--surface-solid); }
+
+.btn-submit {
+    width: 100%;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 15px;
+}
+
+.btn-submit:hover {
+    box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.6);
+    transform: translateY(-2px);
+}
+
+/* Transaction List */
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--border);
+    border-left: 6px solid;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.transaction-item:hover {
+    background: rgba(15, 23, 42, 0.7);
+    transform: translateX(5px);
+}
+
+.transaction-item.pemasukan { border-left-color: var(--income); }
+.transaction-item.pengeluaran { border-left-color: var(--expense); }
+
+.t-info { display: flex; flex-direction: column; }
+
+.t-category {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.t-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.t-date {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.t-action {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.t-amount {
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.pemasukan .t-amount { color: var(--income); }
+.pemasukan .t-amount::before { content: "+ "; }
+.pengeluaran .t-amount { color: var(--expense); }
+.pengeluaran .t-amount::before { content: "- "; }
+
+.btn-delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    text-decoration: none;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.btn-delete:hover {
+    background: var(--expense);
+    color: white;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-muted);
+}
+.empty-state svg {
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+/* =========================================
+   TAMBAHAN: GAMBAR KARAKTER & TOMBOL TOGGLE 
+   ========================================= */
+
+.char-img {
+    position: fixed;
+    bottom: 0;
+    height: 85vh; /* Seberapa tinggi gambarnya (85% dari tinggi layar) */
+    max-width: 40vw; /* Agar tidak terlalu melebar di layar kecil */
+    object-fit: contain;
+    z-index: -1; /* Penting! Berada di belakang konten utama */
+    pointer-events: none; /* Agar tidak menghalangi klik pada web */
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0.9; /* Sedikit transparan agar lebih menyatu */
+    filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.5));
+}
+
+.char-left {
+    left: -2%;
+}
+
+.char-right {
+    right: -2%;
+    /* Uncomment baris di bawah ini jika karakter sebelah kanan menghadap ke kanan dan Anda ingin membaliknya menghadap ke kiri */
+    /* transform: scaleX(-1); */ 
+}
+
+/* Animasi ketika disembunyikan */
+.char-img.hidden-char {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.char-left.hidden-char {
+    transform: translateX(-100px);
+}
+
+.char-right.hidden-char {
+    transform: translateX(100px);
+    /* Jika menggunakan scaleX(-1) di atas, gantikan baris ini dengan: transform: translateX(100px) scaleX(-1); */
+}
+
+/* Tombol Floating Toggle */
+.btn-toggle-chars {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.btn-toggle-chars:hover {
+    color: var(--text-main);
+    border-color: var(--primary);
+    transform: translateY(-5px);
+    background: rgba(30, 41, 59, 0.9);
+}
+
+/* Sembunyikan karakter dan tombol di layar HP (responsivitas) */
+@media (max-width: 1024px) {
+    .char-img {
+        display: none;
+    }
+    .btn-toggle-chars {
+        display: none;
+    }
+}
